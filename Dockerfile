@@ -34,7 +34,9 @@ COPY . .
 
 RUN chmod +x /app/start.sh \
     /app/installers/install-freeroot.sh \
-    /app/installers/install-sshx.sh
+    /app/installers/install-sshx.sh \
+    && ln -s /app/installers/install-freeroot.sh /usr/local/bin/install-freeroot \
+    && ln -s /app/installers/install-sshx.sh /usr/local/bin/install-sshx
 
 RUN mkdir -p /data/workspace \
     && chown -R jovyan:jovyan /data /app
