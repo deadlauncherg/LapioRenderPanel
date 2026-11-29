@@ -1,27 +1,49 @@
-FROM quay.io/jupyter/base-notebook:latest
+FROM node:22-bookworm-slim
 
-USER root
-
-RUN pip install --no-cache-dir \
-    jupyterlab \
-    jupyter-server-proxy
+ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y \
-    curl git wget nano vim procps \
-    ca-certificates sudo \
+    python3 \
+    python3-venv \
+    python3-pip \
+    curl \
+    git \
+    wget \
+    nano \
+    vim \
+    procps \
+    ca-certificates \
+    sudo \
     && rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p /workspace \
-    && chown -R jovyan:users /workspace
+RUN useradd -m -s /bin/bash jovyan
+
+RUN python3 -m venv /opt/jupyter-venv
+
+RUN /opt/jupyter-venv/bin/pip install --no-cache-dir \
+    jupyterlab
+
+ENV PATH="/opt/jupyter-venv/bin:$PATH"
+
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install --omit=dev
+
+COPY . .
+
+RUN chmod +x /app/start.sh \
+    /app/installers/install-freeroot.sh \
+    /app/installers/install-sshx.sh
+
+RUN mkdir -p /data/workspace \
+    && chown -R jovyan:jovyan /data /app
+
+ENV HOME=/home/jovyan
+ENV WORKSPACE=/data/workspace
+
+EXPOSE 10000
 
 USER jovyan
 
-WORKDIR /workspace
-
-EXPOSE 7860
-
-CMD ["start-notebook.py", \
-     "--ServerApp.ip=0.0.0.0", \
-     "--ServerApp.port=7860", \
-     "--ServerApp.allow_remote_access=True", \
-     "--ServerApp.token=${JUPYTER_TOKEN}"]
+CMD ["/app/start.sh"]
