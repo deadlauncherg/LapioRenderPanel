@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LapioRenderPanel</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: #edf3ff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #26334b;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #76a3ff;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 55px auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+.subtitle {
+  color: #91a1ba;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.card {
+  background: #121d30;
+  border: 1px solid #263650;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+button, .button {
+  border: none;
+  border-radius: 9px;
+  padding: 13px 20px;
+  background: #709cff;
+  color: #07111f;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover, .button:hover {
+  background: #91b2ff;
+}
+
+.status {
+  color: #63e6a5;
+}
+
+.terminal {
+  background: #050a12;
+  color: #65e6a5;
+  padding: 18px;
+  border-radius: 10px;
+  font-family: monospace;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  margin-top: 60px;
+  color: #71819b;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☁ LapioRenderPanel</div>
+  <span class="status">● Control Panel</span>
+</header>
+
+<main class="container">
+
+  <h1>Your Linux Workspace.</h1>
+  <p class="subtitle">
+    Manage your Ubuntu environments and browser terminals.
+  </p>
+
+  <div class="grid">
+
+    <section class="card">
+      <h2>🖥 Jupyter Terminal</h2>
+      <p class="subtitle">
+        Open your personal JupyterLab workspace.
+      </p>
+      <a class="button"
+         href="https://YOUR-JUPYTERHUB-DOMAIN"
+         target="_blank"
+         rel="noopener">
+         Open Terminal →
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>🐧 Ubuntu</h2>
+      <p class="subtitle">
+        Individual Linux user environments.
+      </p>
+      <p class="status">Backend managed</p>
+    </section>
+
+    <section class="card">
+      <h2>🔗 SSHX</h2>
+      <p class="subtitle">
+        Start a terminal sharing session from JupyterLab.
+      </p>
+      <p>Run <code>sshx</code> in your terminal.</p>
+    </section>
+
+    <section class="card">
+      <h2>⚙ Foxytoux</h2>
+      <p class="subtitle">
+        Download the Foxytoux environment installer.
+      </p>
+      <p>Run <code>install-freeroot</code> in your terminal.</p>
+    </section>
+
+  </div>
+
+  <h2 style="margin-top:40px">Terminal preview</h2>
+
+  <div class="terminal">
+    Welcome to LapioRenderPanel<br>
+    Ubuntu workspace ready<br>
+    user@lapio:~$ help<br>
+    Open JupyterLab to access your real terminal.
+  </div>
+
+  <footer>
+    LapioRenderPanel · Linux Workspace Management
+  </footer>
+
+</main>
+
+</body>
+</html>
