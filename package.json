@@ -1,0 +1,17 @@
+{
+  "name": "lapi-render-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LapioRenderPanel - Multi-user VPS management dashboard",
+  "scripts": {
+    "start": "node dashboard/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
