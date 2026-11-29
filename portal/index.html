@@ -1,175 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LapioRenderPanel</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #080d18;
-  color: #edf3ff;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 20px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #26334b;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #76a3ff;
-}
-
-.container {
-  max-width: 1100px;
-  margin: 55px auto;
-  padding: 20px;
-}
-
-h1 {
-  font-size: 36px;
-}
-
-.subtitle {
-  color: #91a1ba;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  margin-top: 35px;
-}
-
-.card {
-  background: #121d30;
-  border: 1px solid #263650;
-  border-radius: 15px;
-  padding: 25px;
-}
-
-.card h2 {
-  margin-top: 0;
-}
-
-button, .button {
-  border: none;
-  border-radius: 9px;
-  padding: 13px 20px;
-  background: #709cff;
-  color: #07111f;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
-
-button:hover, .button:hover {
-  background: #91b2ff;
-}
-
-.status {
-  color: #63e6a5;
-}
-
-.terminal {
-  background: #050a12;
-  color: #65e6a5;
-  padding: 18px;
-  border-radius: 10px;
-  font-family: monospace;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  margin-top: 60px;
-  color: #71819b;
-  font-size: 13px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LapioRenderPanel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #090d17;
+      color: #edf2ff;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 55px;
+    }
+    .brand { font-size: 22px; font-weight: bold; }
+    .muted { color: #9ba9c4; }
+    h1 { font-size: clamp(32px, 6vw, 52px); margin-bottom: 10px; }
+    .subtitle { color: #9ba9c4; line-height: 1.6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 17px;
+      margin-top: 30px;
+    }
+    .card {
+      background: #111a2b;
+      border: 1px solid #26334b;
+      padding: 23px;
+      border-radius: 16px;
+    }
+    .card h3 { margin-top: 0; }
+    button, .button {
+      background: #6578ff;
+      color: white;
+      border: 0;
+      padding: 12px 17px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .button:hover { background: #8290ff; }
+    input {
+      width: 100%;
+      padding: 13px;
+      background: #090d17;
+      color: white;
+      border: 1px solid #34435f;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .terminal {
+      margin-top: 25px;
+      padding: 20px;
+      background: #050a10;
+      border: 1px solid #26334b;
+      border-radius: 12px;
+      color: #66f5a6;
+      font-family: monospace;
+      line-height: 1.8;
+    }
+    .hidden { display: none; }
+    .status { color: #60e69b; font-size: 13px; }
+    footer { margin-top: 55px; color: #8491aa; font-size: 13px; }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <header>
+      <div class="brand">☁ LapioRenderPanel</div>
+      <div class="muted">Control Panel</div>
+    </header>
 
-<header>
-  <div class="logo">☁ LapioRenderPanel</div>
-  <span class="status">● Control Panel</span>
-</header>
+    <section id="login">
+      <h1>Welcome back.</h1>
+      <p class="subtitle">Log in to access your Linux workspace.</p>
 
-<main class="container">
-
-  <h1>Your Linux Workspace.</h1>
-  <p class="subtitle">
-    Manage your Ubuntu environments and browser terminals.
-  </p>
-
-  <div class="grid">
-
-    <section class="card">
-      <h2>🖥 Jupyter Terminal</h2>
-      <p class="subtitle">
-        Open your personal JupyterLab workspace.
-      </p>
-      <a class="button"
-         href="https://YOUR-JUPYTERHUB-DOMAIN"
-         target="_blank"
-         rel="noopener">
-         Open Terminal →
-      </a>
+      <div class="card" style="max-width:420px">
+        <h3>Admin Login</h3>
+        <form id="loginForm">
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your panel password"
+            required
+          >
+          <button type="submit">Sign In →</button>
+        </form>
+        <p id="loginError" class="muted"></p>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>🐧 Ubuntu</h2>
+    <main id="dashboard" class="hidden">
+      <h1>Your Linux Workspace.</h1>
       <p class="subtitle">
-        Individual Linux user environments.
+        Manage your Ubuntu workspace and browser terminals.
       </p>
-      <p class="status">Backend managed</p>
-    </section>
 
-    <section class="card">
-      <h2>🔗 SSHX</h2>
-      <p class="subtitle">
-        Start a terminal sharing session from JupyterLab.
+      <div class="grid">
+        <div class="card">
+          <h3>🖥 JupyterLab</h3>
+          <p class="muted">Open your browser-based Linux workspace.</p>
+          <button onclick="openJupyter()">Open Workspace →</button>
+        </div>
+
+        <div class="card">
+          <h3>🐧 Ubuntu</h3>
+          <p class="muted">Your persistent Linux workspace and files.</p>
+          <span class="status">● Workspace configured</span>
+        </div>
+
+        <div class="card">
+          <h3>🔗 SSHX</h3>
+          <p class="muted">Start a terminal-sharing session.</p>
+          <code>sshx</code>
+        </div>
+
+        <div class="card">
+          <h3>⚙ Foxytoux</h3>
+          <p class="muted">Download the userspace environment installer.</p>
+          <code>install-freeroot</code>
+        </div>
+      </div>
+
+      <div class="terminal">
+        LAPIO LINUX WORKSPACE<br>
+        Ubuntu environment ready<br>
+        Multiple JupyterLab terminals supported<br>
+        Open JupyterLab to access your real terminal.
+      </div>
+
+      <p style="margin-top:25px">
+        <button onclick="openJupyter()">Open Terminal →</button>
+        <button onclick="logout()" style="background:#26334b">Logout</button>
       </p>
-      <p>Run <code>sshx</code> in your terminal.</p>
-    </section>
+    </main>
 
-    <section class="card">
-      <h2>⚙ Foxytoux</h2>
-      <p class="subtitle">
-        Download the Foxytoux environment installer.
-      </p>
-      <p>Run <code>install-freeroot</code> in your terminal.</p>
-    </section>
-
+    <footer>LapioRenderPanel · Linux Workspace Management</footer>
   </div>
 
-  <h2 style="margin-top:40px">Terminal preview</h2>
+  <script>
+    const loginSection = document.getElementById("login");
+    const dashboard = document.getElementById("dashboard");
 
-  <div class="terminal">
-    Welcome to LapioRenderPanel<br>
-    Ubuntu workspace ready<br>
-    user@lapio:~$ help<br>
-    Open JupyterLab to access your real terminal.
-  </div>
+    async function checkLogin() {
+      try {
+        const response = await fetch("/api/me");
+        const data = await response.json();
 
-  <footer>
-    LapioRenderPanel · Linux Workspace Management
-  </footer>
+        loginSection.classList.toggle("hidden", data.authenticated);
+        dashboard.classList.toggle("hidden", !data.authenticated);
+      } catch (error) {
+        console.error(error);
+      }
+    }
 
-</main>
+    document.getElementById("loginForm")
+      .addEventListener("submit", async (event) => {
+        event.preventDefault();
 
+        const password = document.getElementById("password").value;
+
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById("loginError").textContent = "";
+          document.getElementById("password").value = "";
+          checkLogin();
+        } else {
+          document.getElementById("loginError").textContent =
+            data.error || "Login failed.";
+        }
+      });
+
+    async function openJupyter() {
+      const response = await fetch("/api/jupyter-url");
+
+      if (response.status === 401) {
+        checkLogin();
+        return;
+      }
+
+      const data = await response.json();
+      window.location.href = data.url;
+    }
+
+    async function logout() {
+      await fetch("/api/logout", { method: "POST" });
+      checkLogin();
+    }
+
+    checkLogin();
+  </script>
 </body>
 </html>
